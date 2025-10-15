@@ -1,22 +1,102 @@
 *{
     font-family:'Segoe UI', sans-serif;
-    line-height: 2rem;
+    line-height: 1.6rem;
+}
+
+body{
+    margin:0;
+    background:#f7f8f9;
+    color:#1a1a1a;
+}
+
+.content-wrapper{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    text-align: center;
 }
 
 #title{
-    padding:2rem;
+    padding:1rem 0 2rem;
 }
 
-#url{
-    width:70%;
-    border-color: black;
-    border-top: 0rem;
-    border-left: 0rem;
-    border-right: 0rem;
+.input-mode-group{
+    display:flex;
+    justify-content: center;
+    gap:1.5rem;
+    flex-wrap:wrap;
+    border:1px solid #9CCA8E;
+    border-radius: 12px;
+    padding:1rem 1.5rem;
+    background:#ffffff;
+}
+
+.input-mode-group legend{
+    padding:0 0.5rem;
+    font-weight:600;
+}
+
+.input-mode-group label{
+    display:flex;
+    align-items:center;
+    gap:0.4rem;
+    font-weight:500;
+    cursor:pointer;
+}
+
+.input-section{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0.5rem;
+    margin:1.5rem auto 0;
+    max-width:640px;
+    text-align:left;
+}
+
+.input-section label{
+    font-weight:600;
+}
+
+.input-section input[type="url"],
+.input-section textarea{
+    width:100%;
+    border: 1px solid #222;
+    border-radius: 8px;
     font-size: 1rem;
-    text-align: center;
-    padding:0.5rem;
+    padding:0.75rem;
+    resize: vertical;
+    box-sizing:border-box;
+}
+
+.input-section input[type="file"]{
     font-size:1rem;
+}
+
+.helper-text{
+    font-size:0.9rem;
+    color:#555;
+    margin:0;
+}
+
+.hidden{
+    display:none;
+}
+
+.alert{
+    margin:1.5rem auto 0;
+    max-width:640px;
+    border:1px solid #ff8a80;
+    background:#ffeceb;
+    color:#c62828;
+    border-radius:10px;
+    text-align:left;
+    padding:1rem 1.25rem;
+}
+
+.alert ul{
+    margin:0;
+    padding-left:1.2rem;
 }
 
 #btn{
@@ -30,6 +110,11 @@
     padding-left:1.2rem;
     padding-top:0.5rem;
     padding-bottom: 0.5rem;
+    cursor:pointer;
+}
+
+#btn:hover{
+    background-color:#8abf7a;
 }
 
 #results{
@@ -37,5 +122,57 @@
     background-color: #FAFAFA;
     margin:5rem;
     font-size:1.1rem;
-    border-color:#9CCA8E;
+    border:1px solid #9CCA8E;
+    border-radius: 12px;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top:1.5rem;
+}
+
+th, td{
+    border-bottom:1px solid #ddd;
+    padding:0.75rem;
+    text-align:left;
+    vertical-align: top;
+}
+
+th{
+    background-color:#9CCA8E;
+    color:white;
+}
+
+tbody tr:nth-child(even){
+    background-color:#f3f8f1;
+}
+
+.url-cell{
+    word-break: break-all;
+}
+
+@media (max-width: 768px){
+    .content-wrapper{
+        padding:1.5rem 1rem 2rem;
+    }
+
+    .input-mode-group{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .input-section{
+        width:100%;
+    }
+
+    #results{
+        margin:2rem 1rem;
+        padding:1.5rem;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
 }
