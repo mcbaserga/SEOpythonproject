@@ -5,25 +5,103 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css')}}">
 </head>
 <body>
-    <div style="text-align: center;">
-        <h1 id="title">Clari's SEO Hacker</h1>
-        <form method="POST">
-            <label for="url">Enter URL:</label>
-            <br>
-            <input type="text" id="url" name="url" required>
-            <br>
+    <div class="content-wrapper">
+        <h1 id="title">Meta Tag Crawler</h1>
+        <form method="POST" enctype="multipart/form-data" id="crawler-form">
+            <fieldset class="input-mode-group">
+                <legend>Choose how to provide URLs</legend>
+                <label>
+                    <input type="radio" name="input_mode" value="single" {% if form_values.input_mode == 'single' %}checked{% endif %}>
+                    Single URL
+                </label>
+                <label>
+                    <input type="radio" name="input_mode" value="multiple" {% if form_values.input_mode == 'multiple' %}checked{% endif %}>
+                    Paste multiple URLs
+                </label>
+                <label>
+                    <input type="radio" name="input_mode" value="file" {% if form_values.input_mode == 'file' %}checked{% endif %}>
+                    Upload CSV/TXT file
+                </label>
+            </fieldset>
+
+            {% if errors %}
+            <div class="alert" role="alert">
+                <ul>
+                    {% for error in errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="input-section" data-mode="single">
+                <label for="single_url">URL to crawl</label>
+                <input type="url" id="single_url" name="single_url" placeholder="https://example.com" value="{{ form_values.single_url }}">
+            </div>
+
+            <div class="input-section" data-mode="multiple">
+                <label for="urls">Enter URLs (one per line)</label>
+                <textarea id="urls" name="urls" rows="6" placeholder="https://example.com">{{ form_values.urls }}</textarea>
+            </div>
+
+            <div class="input-section" data-mode="file">
+                <label for="url_file">Upload CSV or TXT with URLs</label>
+                <input type="file" id="url_file" name="url_file" accept=".csv,.txt">
+                <p class="helper-text">The crawler will read URLs from any column in your file.</p>
+            </div>
+
             <button id="btn" type="submit">Crawl</button>
         </form>
     </div>
-    {% if data %}
+    {% if results %}
     <div id="results">
-        <h2>Results:</h2>
-        <ul>
-            {% for key, value in data.items() %}
-                <li><strong>{{ key }}:</strong> {{ value }}</li>
-            {% endfor %}
-        </ul>
+        <h2>Results</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Meta Title</th>
+                    <th>Meta Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                <tr>
+                    <td class="url-cell">{{ result.url }}</td>
+                    <td>{{ result.meta_title or '—' }}</td>
+                    <td>{{ result.meta_description or '—' }}</td>
+                    <td>{{ result.error or 'Success' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
     {% endif %}
+    <script>
+        (function () {
+            const form = document.getElementById('crawler-form');
+            const sections = Array.from(document.querySelectorAll('.input-section'));
+
+            function updateVisibility(selectedMode) {
+                sections.forEach(section => {
+                    if (section.dataset.mode === selectedMode) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            }
+
+            form.addEventListener('change', (event) => {
+                if (event.target.name === 'input_mode') {
+                    updateVisibility(event.target.value);
+                }
+            });
+
+            const initialMode = form.querySelector('input[name="input_mode"]:checked');
+            updateVisibility(initialMode ? initialMode.value : 'single');
+        })();
+    </script>
 </body>
 </html>
